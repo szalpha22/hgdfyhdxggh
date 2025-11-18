@@ -1,0 +1,133 @@
+You are upgrading an existing local AI system called **TITAN++ Ultra System**.
+
+I will upload the entire project folder containing:
+- /src
+- /dist
+- /workspace
+- /checkpoints
+- index.js
+- .env
+- all existing backend routes and agents
+
+⚠️ IMPORTANT RULES:
+- Do NOT redesign or modify any backend logic.
+- Do NOT add agent-selection UI.
+- Do NOT interfere with the internal agent routing system.
+- The AI decides which internal agent(s) to use automatically — the UI should not expose this.
+- Only ADD a full Web UI.
+
+────────────────────────────────────────
+
+# 🎯 Objective
+Create a complete modern Web Interface where the user can:
+1) Send messages to the TITAN++ AI  
+2) Receive streamed responses  
+3) View all agent reasoning in a “Debug View” (optional sidebar)  
+4) Manage checkpoints  
+5) Browse and edit the workspace files  
+6) View logs  
+7) Use it exactly like an IDE (Cursor/Replit/OpenAI Workspace)
+
+────────────────────────────────────────
+
+# 📌 REQUIRED UI SECTIONS
+
+## 1. Chat Interface (MAIN)
+- Clean chat window (dark UI recommended)
+- Only ONE input box to send messages
+- Messages stream in real-time from backend
+- Internal agent activity happens in background (do NOT ask user)
+- Display final merged output
+- Optional toggle button “Show Agent Pipeline”:
+  - Expands a sidebar showing agent messages:
+    - Architect Prime
+    - Master Engineer
+    - Refactor Overlord
+    - Debugger Sentinel
+    - Fusion Warden
+    - Documentation Sage  
+  - This is read-only and optional.
+
+Backend routes to use:
+- POST /api/chat (with streaming support)
+
+## 2. Workspace File Explorer
+Like Replit:
+- Sidebar with files in /workspace  
+- Click → opens editor tab
+- Syntax highlighting
+- Autosave or save button
+
+Backend:
+- GET /api/workspace/tree
+- GET /api/workspace/file?path=
+- POST /api/workspace/save
+
+## 3. Checkpoint Manager
+- List available checkpoints
+- Create checkpoint
+- Restore checkpoint
+- Diff between checkpoint and current workspace (side-by-side diff)
+
+Backend:
+- GET /api/checkpoints
+- POST /api/checkpoints/create
+- POST /api/checkpoints/restore
+- GET /api/checkpoints/compare/:id
+
+## 4. Logs Console
+- Real-time console showing:
+  - system logs
+  - agent logs
+  - workspace operations
+  - sandbox output
+- Use WebSocket or SSE if available
+- Resizable panel (like VSCode terminal)
+
+## 5. Settings Page
+- Read settings from backend
+- Editable:
+  - DeepSeek Endpoint
+  - Model
+  - Sandbox enabled toggle
+- POST updated settings to backend
+
+────────────────────────────────────────
+
+# 🧩 Tech Stack Requirements
+- Frontend must be in **React or Next.js**
+- Use **TailwindCSS**
+- Use **shadcn/ui** for components
+- Must run on UI_PORT from .env (default: 5000)
+- Must connect to backend at PORT (default: 3001)
+
+────────────────────────────────────────
+
+# 🚀 Final Deliverables
+Produce a complete **/ui** folder containing:
+- Entire React/Next.js project
+- Tailwind configured
+- Chat page
+- Workspace editor
+- Checkpoint manager
+- Logs console
+- Settings page
+- API utilities
+- Streaming support
+- Debug pipeline inspector (optional)
+
+Do NOT modify backend logic.
+Do NOT redesign system agents.
+Do NOT ask user to choose agents.
+The TITAN++ backend handles agent routing automatically.
+
+The UI must behave like a lightweight version of:
+- Cursor IDE
+- Replit AI
+- OpenAI Workspace
+
+Focus on:
+- Smooth animations
+- Clean layout
+- Professional feel
+- Productivity-oriented design
